@@ -107,6 +107,15 @@ section { padding-block: 44px; border-bottom: 2px solid var(--ink); }
 .step-shot { width: 100%; }
 .plain-list { margin: 0; padding-left: 22px; max-width: 46em; font-size: 18px; }
 .plain-list li { margin-bottom: 10px; }
+.log { max-width: 46em; }
+.log details { border-top: 2px solid var(--ink); }
+.log details:last-child { border-bottom: 2px solid var(--ink); }
+.log summary { list-style: none; cursor: pointer; padding: 12px 0; }
+.log summary::-webkit-details-marker { display: none; }
+.log summary::before { transition: transform .15s; }
+.log details[open] summary::before { transform: rotate(90deg); }
+.log summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.log .plain-list { padding-bottom: 8px; }
 .toc { margin: 0; padding-left: 22px; font-size: 18px; columns: 2; column-gap: 40px; max-width: 900px; }
 .toc > li { margin-bottom: 6px; break-inside: avoid; }
 .toc a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -148,13 +157,13 @@ footer { padding-block: 26px 44px; font-size: 14px; }
 <header class="boot">
   <div class="wrap">
     <div class="top">
-      <span class="lab dot asis">EPHEMERA ENGINE v0.7.2-beta b910</span>
+      <span class="lab dot asis">EPHEMERA ENGINE v0.7.3-beta b921</span>
       <nav>
         <a class="lab" href="#features">Features</a>
         <a class="lab" href="#first-song">First song</a>
         <a class="lab" href="#install">Install</a>
         <a class="lab" href="#download">Download</a>
-        <a class="lab" href="manual/EphemeraEngine-0.7.2-beta-Quickstart.pdf">Quickstart</a>
+        <a class="lab" href="manual/EphemeraEngine-0.7.3-beta-Quickstart.pdf">Quickstart</a>
         <a class="lab" href="https://github.com/iamsolmare/ephemera-engine-tracker/issues">Feedback</a>
       </nav>
     </div>
@@ -170,8 +179,8 @@ footer { padding-block: 26px 44px; font-size: 14px; }
         <div class="bar"><b></b></div>
         <p class="lead">firmware for the Polyend Tracker Mini that helps you turn loops into songs. it throws out chords, basslines, melodies and arps in your key, and you keep the ones you like.</p>
         <div class="buttons">
-          <a class="btn blue" href="https://github.com/iamsolmare/ephemera-engine-tracker/releases/download/v0.7.2-beta/EphemeraEngine-0.7.2-beta.zip"><span>Download 0.7.2 beta</span></a>
-          <a class="btn" href="manual/EphemeraEngine-0.7.2-beta-Quickstart.pdf"><span>Quickstart (PDF)</span></a>
+          <a class="btn blue" href="https://github.com/iamsolmare/ephemera-engine-tracker/releases/download/v0.7.3-beta/EphemeraEngine-0.7.3-beta.zip"><span>Download 0.7.3 beta</span></a>
+          <a class="btn" href="manual/EphemeraEngine-0.7.3-beta-Quickstart.pdf"><span>Quickstart (PDF)</span></a>
         </div>
       </div>
       <div class="side">
@@ -202,6 +211,7 @@ footer { padding-block: 26px 44px; font-size: 14px; }
       <li><a href="#features">features</a></li>
       <li><a href="#gaps">gaps</a></li>
       <li><a href="#coming">what's coming</a></li>
+      <li><a href="#changelog">changelog</a></li>
       <li><a href="#install">install</a></li>
       <li><a href="#download">download</a></li>
       <li><a href="#feedback">feedback</a></li>
@@ -253,6 +263,7 @@ footer { padding-block: 26px 44px; font-size: 14px; }
         <p>it keeps each chord close to the one before, so pads glide instead of jumping all over the place.</p>
         <p>no idea where to start? hold Shift and pick a style: liquid, jungle, moods or classic.</p>
         <p>if your synth only plays one note at a time, it asks what you want instead: an arp, just the roots, or another sound.</p>
+        <p>every lab remembers its settings. after you keep what it wrote, open it again on that track and pattern and it starts where you left off. if you've changed those notes by hand since, it asks before it rewrites them.</p>
       </div>
       <div>
         <img class="shot" src="img/lab-bassline.png" alt="The Bassline lab following Dm F Gm Am">
@@ -269,11 +280,12 @@ footer { padding-block: 26px 44px; font-size: 14px; }
         <p>up and down swap the sound while it plays, so you can try it on different presets without leaving.</p>
       </div>
       <div>
-        <img class="shot" src="img/lab-arp.png" alt="The Arp lab: 8 steps over a D minor chord">
+        <img class="shot" src="img/lab-arp.png" alt="The Arp lab following track 4's chords: 8 steps pushed up, down and one muted, and the 32 notes they write">
         <h3 class="lab">arp lab</h3>
         <p>turns a chord in your key into an arp. pick the mode, the speed, how many octaves, and up to 16 steps you can push up, down or mute.</p>
+        <p>the top is the arp's steps. the bottom is every note it writes across the pattern, with a bracket each time around, so you can see where it repeats. pick how many notes it writes, up to the whole pattern, and hold Shift to start it a few notes in.</p>
         <p>if another track has chords, the arp follows them. or give it a chord of its own if you want to start with the arp.</p>
-        <p>every change is written right away, so you hear it the next time the pattern comes around.</p>
+        <p>every change is written right away, so you hear it the next time the pattern comes around, and a line follows the note that's playing.</p>
       </div>
       <div>
         <img class="shot" src="img/synth-drive.png" alt="THUD's Growl page with the CURSE preset: the note as a wireframe road">
@@ -305,7 +317,6 @@ footer { padding-block: 26px 44px; font-size: 14px; }
     <ul class="plain-list">
       <li><b>Tracker Mini only.</b> the code builds for the Tracker+, but the Tracker+ is missing keys the new screens use (the middle key, Menu, the &#177; keys), so there's no Tracker+ download yet.</li>
       <li><b>arranging is still basic.</b> a song is a list of patterns, same as stock. no sections, no changes per slot without copying a pattern, no transitions.</li>
-      <li><b>the labs don't remember their settings.</b> they write notes, and the notes are what's kept. open the Arp lab on day 12 and it starts from scratch.</li>
       <li><b>THUD and MCRO need firmware that loads .psyn synths.</b> go back to firmware that can't, and those parts won't play. i haven't tested a THUD or MCRO project on stock yet.</li>
       <li><b>Config and Info still look stock.</b> they work the same, they just haven't been redrawn yet.</li>
     </ul>
@@ -318,13 +329,59 @@ footer { padding-block: 26px 44px; font-size: 14px; }
     <p class="intro">what i'm working on next. no dates, and it might change.</p>
     <ul class="plain-list">
       <li><b>better arranging.</b> more ways to turn patterns into a song, so it's not just a list of patterns.</li>
-      <li><b>labs that remember.</b> reopen the Arp lab on a track later and keep tweaking it, and spread an arp over more than one pattern.</li>
       <li><b>hear presets as a phrase.</b> while you browse presets, a short loop plays instead of one note.</li>
       <li><b>chord names in the pattern.</b> Dm7 where a chord sits, not a number.</li>
       <li><b>long lists by letter.</b> jump to the next first letter in a long list, like your presets.</li>
       <li><b>even preset levels,</b> so switching presets doesn't jump the volume.</li>
       <li><b>Tracker+ support,</b> once someone with a Tracker+ can test it.</li>
     </ul>
+  </div>
+</section>
+
+<section id="changelog">
+  <div class="wrap">
+    <h2 class="head"><div class="tabs"><i></i><i></i></div><svg class="eph h" viewBox="-5.0 -70.0 515.0 90.0" role="img" aria-label="changelog" style="aspect-ratio:5.7222"><g fill="none" stroke="currentColor" stroke-width="10.0" stroke-linejoin="miter" stroke-miterlimit="8" stroke-linecap="butt"><polyline points="45.0,-45.0 20.0,-45.0 18.3,-44.9 16.7,-44.6 15.0,-44.2 13.5,-43.5 12.0,-42.7 10.6,-41.7 9.4,-40.6 8.3,-39.4 7.3,-38.0 6.5,-36.5 5.8,-35.0 5.4,-33.3 5.1,-31.7 5.0,-30.0 5.0,-20.0 5.1,-18.3 5.4,-16.7 5.8,-15.0 6.5,-13.5 7.3,-12.0 8.3,-10.6 9.4,-9.4 10.6,-8.3 12.0,-7.3 13.5,-6.5 15.0,-5.8 16.7,-5.4 18.3,-5.1 20.0,-5.0 45.0,-5.0"/><polyline points="65.0,-65.0 65.0,0.0"/><polyline points="65.0,-45.0 88.0,-45.0 105.0,-28.0 105.0,0.0"/><polyline points="125.0,-45.0 148.0,-45.0 165.0,-28.0 165.0,0.0"/><polyline points="165.0,-25.0 135.0,-25.0 133.9,-24.9 132.8,-24.7 131.7,-24.4 130.7,-24.0 129.7,-23.5 128.8,-22.8 127.9,-22.1 127.2,-21.2 126.5,-20.3 126.0,-19.3 125.6,-18.3 125.3,-17.2 125.1,-16.1 125.0,-15.0 125.0,-15.0 125.1,-13.9 125.3,-12.8 125.6,-11.7 126.0,-10.7 126.5,-9.7 127.2,-8.8 127.9,-7.9 128.8,-7.2 129.7,-6.5 130.7,-6.0 131.7,-5.6 132.8,-5.3 133.9,-5.1 135.0,-5.0 165.0,-5.0"/><polyline points="185.0,0.0 185.0,-45.0 208.0,-45.0 225.0,-28.0 225.0,0.0"/><polyline points="285.0,-5.0 260.0,-5.0 258.3,-5.1 256.7,-5.4 255.0,-5.8 253.5,-6.5 252.0,-7.3 250.6,-8.3 249.4,-9.4 248.3,-10.6 247.3,-12.0 246.5,-13.5 245.8,-15.0 245.4,-16.7 245.1,-18.3 245.0,-20.0 245.0,-30.0 245.1,-31.7 245.4,-33.3 245.8,-35.0 246.5,-36.5 247.3,-38.0 248.3,-39.4 249.4,-40.6 250.6,-41.7 252.0,-42.7 253.5,-43.5 255.0,-44.2 256.7,-44.6 258.3,-44.9 260.0,-45.0 268.0,-45.0 285.0,-28.0 285.0,-0.0 284.9,1.7 284.6,3.3 284.2,5.0 283.5,6.5 282.7,8.0 281.7,9.4 280.6,10.6 279.4,11.7 278.0,12.7 276.5,13.5 275.0,14.2 273.3,14.6 271.7,14.9 270.0,15.0 245.0,15.0"/><polyline points="305.0,-23.0 345.0,-23.0 345.0,-28.0 328.0,-45.0 320.0,-45.0 318.3,-44.9 316.7,-44.6 315.0,-44.2 313.5,-43.5 312.0,-42.7 310.6,-41.7 309.4,-40.6 308.3,-39.4 307.3,-38.0 306.5,-36.5 305.8,-35.0 305.4,-33.3 305.1,-31.7 305.0,-30.0 305.0,-20.0 305.1,-18.3 305.4,-16.7 305.8,-15.0 306.5,-13.5 307.3,-12.0 308.3,-10.6 309.4,-9.4 310.6,-8.3 312.0,-7.3 313.5,-6.5 315.0,-5.8 316.7,-5.4 318.3,-5.1 320.0,-5.0 345.0,-5.0"/><polyline points="365.0,-65.0 365.0,-15.0 365.1,-13.9 365.3,-12.8 365.6,-11.7 366.0,-10.7 366.5,-9.7 367.2,-8.8 367.9,-7.9 368.8,-7.2 369.7,-6.5 370.7,-6.0 371.7,-5.6 372.8,-5.3 373.9,-5.1 375.0,-5.0 383.0,-5.0"/><polygon points="400.0,-30.0 400.1,-31.7 400.4,-33.3 400.8,-35.0 401.5,-36.5 402.3,-38.0 403.3,-39.4 404.4,-40.6 405.6,-41.7 407.0,-42.7 408.5,-43.5 410.0,-44.2 411.7,-44.6 413.3,-44.9 415.0,-45.0 423.0,-45.0 440.0,-28.0 440.0,-20.0 439.9,-18.3 439.6,-16.7 439.2,-15.0 438.5,-13.5 437.7,-12.0 436.7,-10.6 435.6,-9.4 434.4,-8.3 433.0,-7.3 431.5,-6.5 430.0,-5.8 428.3,-5.4 426.7,-5.1 425.0,-5.0 415.0,-5.0 413.3,-5.1 411.7,-5.4 410.0,-5.8 408.5,-6.5 407.0,-7.3 405.6,-8.3 404.4,-9.4 403.3,-10.6 402.3,-12.0 401.5,-13.5 400.8,-15.0 400.4,-16.7 400.1,-18.3 400.0,-20.0"/><polyline points="500.0,-5.0 475.0,-5.0 473.3,-5.1 471.7,-5.4 470.0,-5.8 468.5,-6.5 467.0,-7.3 465.6,-8.3 464.4,-9.4 463.3,-10.6 462.3,-12.0 461.5,-13.5 460.8,-15.0 460.4,-16.7 460.1,-18.3 460.0,-20.0 460.0,-30.0 460.1,-31.7 460.4,-33.3 460.8,-35.0 461.5,-36.5 462.3,-38.0 463.3,-39.4 464.4,-40.6 465.6,-41.7 467.0,-42.7 468.5,-43.5 470.0,-44.2 471.7,-44.6 473.3,-44.9 475.0,-45.0 483.0,-45.0 500.0,-28.0 500.0,-0.0 499.9,1.7 499.6,3.3 499.2,5.0 498.5,6.5 497.7,8.0 496.7,9.4 495.6,10.6 494.4,11.7 493.0,12.7 491.5,13.5 490.0,14.2 488.3,14.6 486.7,14.9 485.0,15.0 460.0,15.0"/></g></svg></h2>
+    <div class="log">
+      <details>
+        <summary class="lab play">0.7.3 beta</summary>
+        <ul class="plain-list">
+          <li><b>the arp lab, redrawn.</b> the top is the arp's steps, the ones you push up, down or mute. the bottom is every note it writes across the pattern, with a bracket each time around, so you can see where it repeats.</li>
+          <li><b>the Result key picks how many notes the arp writes,</b> from 4 up to the whole pattern. note length moved to Shift + Result.</li>
+          <li><b>start the arp a few notes in.</b> hold Shift and press left or right, and the lab shows how far in it starts.</li>
+          <li><b>a new arp mode: looped.</b> like random, but the same random notes come back every time around instead of changing.</li>
+          <li><b>see what's playing in the arp lab.</b> while the pattern plays, a line marks the note playing and a bar marks the step it comes from.</li>
+          <li><b>the labs remember their settings.</b> after you keep what a lab wrote, open it again on that track and pattern and it starts where you left off. if you've changed those notes by hand since, it asks before it rewrites them.</li>
+          <li><b>load sample has two tabs:</b> Files and Sounds.</li>
+          <li><b>the Memory key on load sample remembers your choice</b> of RAM, Auto or Stream after a restart. it starts on Auto, and each press says what that choice does.</li>
+          <li><b>deleting unused sounds asks first,</b> and names the sounds it'll delete. sounds a step can reach with the random instrument effect count as used, so they don't get deleted.</li>
+          <li><b>Delete on an empty step doesn't cut the sound anymore.</b> pressing it on empty rows during playback cut off that track's note every time.</li>
+          <li><b>the song page shows pattern numbers in hex</b> when Config is set to hex, like the pattern page.</li>
+          <li><b>switching sounds while you edit one keeps your place:</b> same tab, page and setting.</li>
+          <li><b>small fixes.</b> in the micro-move and volume view, only steps with a value get a mark. picking a recent project on the File page and pressing Cancel now leaves you on the File page.</li>
+        </ul>
+      </details>
+      <details>
+        <summary class="lab play">0.7.2 beta</summary>
+        <ul class="plain-list">
+          <li><b>THUD has a new picture.</b> every note is a wireframe road now: the hit is the speedbump right in front and the tail runs out to the horizon. play a note and you drive through it. every knob reshapes the road.</li>
+        </ul>
+      </details>
+      <details>
+        <summary class="lab play">0.7.1 beta</summary>
+        <ul class="plain-list">
+          <li><b>the new screens are on from the start.</b> the built-in themes kept the stock screens, so the labs and the Mute layer stayed hidden until you picked an EE theme. now the first start switches to EE_Grey, unless you're already on an EE_ theme.</li>
+          <li><b>solo makes sense now.</b> open Mute and hold Shift: the keys say Solo. tap the soloed track to bring everything back, even if you tapped other tracks in between. a track you'd muted before soloing it comes back too.</li>
+          <li><b>the Mixer's solo works the same way.</b> tapping the soloed track ends the solo instead of muting everything.</li>
+          <li><b>Mute shows how to get out.</b> the arrows close it, and the hint row says so.</li>
+        </ul>
+      </details>
+      <details>
+        <summary class="lab play">0.7.0 beta</summary>
+        <ul class="plain-list">
+          <li><b>the first public beta.</b> Tracker Mini only.</li>
+        </ul>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -335,8 +392,8 @@ footer { padding-block: 26px 44px; font-size: 14px; }
       <li>Back up your SD card, at least the Projects folder.</li>
       <li>Leave the firmware you use now in the card's Firmware folder, so you can go back to it.</li>
       <li>Copy the download's <span class="key">Firmware</span> and <span class="key">System</span> folders onto the card, merging them with the folders already there.</li>
-      <li>On the Mini: <b>Config &#8250; Firmware &#8250; Firmware update</b>, choose <span class="key">TrackerMini_EE-0.7.2-beta.ptf</span> and confirm.</li>
-      <li>The boot screen says <b>EPHEMERA ENGINE v0.7.2-beta</b>. The first time, the theme switches to EE_Grey (unless an EE_ theme is on) and the font to EE_Wide; change them in <b>Config &#8250; General</b>.</li>
+      <li>On the Mini: <b>Config &#8250; Firmware &#8250; Firmware update</b>, choose <span class="key">TrackerMini_EE-0.7.3-beta.ptf</span> and confirm.</li>
+      <li>The boot screen says <b>EPHEMERA ENGINE v0.7.3-beta</b>. The first time, the theme switches to EE_Grey (unless an EE_ theme is on) and the font to EE_Wide; change them in <b>Config &#8250; General</b>.</li>
     </ol>
     <p>Your projects open as before, and projects saved on this firmware still open on the stock firmware.</p>
     <div class="panel">
@@ -352,14 +409,14 @@ footer { padding-block: 26px 44px; font-size: 14px; }
     <h2 class="head"><div class="tabs"><i></i><i></i></div><svg class="eph h" viewBox="-5.0 -70.0 475.0 90.0" role="img" aria-label="download" style="aspect-ratio:5.2778"><g fill="none" stroke="currentColor" stroke-width="10.0" stroke-linejoin="miter" stroke-miterlimit="8" stroke-linecap="butt"><polyline points="45.0,-65.0 45.0,0.0"/><polyline points="45.0,-45.0 20.0,-45.0 18.3,-44.9 16.7,-44.6 15.0,-44.2 13.5,-43.5 12.0,-42.7 10.6,-41.7 9.4,-40.6 8.3,-39.4 7.3,-38.0 6.5,-36.5 5.8,-35.0 5.4,-33.3 5.1,-31.7 5.0,-30.0 5.0,-20.0 5.1,-18.3 5.4,-16.7 5.8,-15.0 6.5,-13.5 7.3,-12.0 8.3,-10.6 9.4,-9.4 10.6,-8.3 12.0,-7.3 13.5,-6.5 15.0,-5.8 16.7,-5.4 18.3,-5.1 20.0,-5.0 45.0,-5.0"/><polygon points="65.0,-30.0 65.1,-31.7 65.4,-33.3 65.8,-35.0 66.5,-36.5 67.3,-38.0 68.3,-39.4 69.4,-40.6 70.6,-41.7 72.0,-42.7 73.5,-43.5 75.0,-44.2 76.7,-44.6 78.3,-44.9 80.0,-45.0 88.0,-45.0 105.0,-28.0 105.0,-20.0 104.9,-18.3 104.6,-16.7 104.2,-15.0 103.5,-13.5 102.7,-12.0 101.7,-10.6 100.6,-9.4 99.4,-8.3 98.0,-7.3 96.5,-6.5 95.0,-5.8 93.3,-5.4 91.7,-5.1 90.0,-5.0 80.0,-5.0 78.3,-5.1 76.7,-5.4 75.0,-5.8 73.5,-6.5 72.0,-7.3 70.6,-8.3 69.4,-9.4 68.3,-10.6 67.3,-12.0 66.5,-13.5 65.8,-15.0 65.4,-16.7 65.1,-18.3 65.0,-20.0"/><polyline points="125.0,-45.0 125.0,-20.0 125.1,-18.3 125.4,-16.7 125.8,-15.0 126.5,-13.5 127.3,-12.0 128.3,-10.6 129.4,-9.4 130.6,-8.3 132.0,-7.3 133.5,-6.5 135.0,-5.8 136.7,-5.4 138.3,-5.1 140.0,-5.0 170.0,-5.0 171.7,-5.1 173.3,-5.4 175.0,-5.8 176.5,-6.5 178.0,-7.3 179.4,-8.3 180.6,-9.4 181.7,-10.6 182.7,-12.0 183.5,-13.5 184.2,-15.0 184.6,-16.7 184.9,-18.3 185.0,-20.0 185.0,-45.0"/><polyline points="155.0,-5.0 155.0,-33.0"/><polyline points="205.0,0.0 205.0,-45.0 228.0,-45.0 245.0,-28.0 245.0,0.0"/><polyline points="265.0,-65.0 265.0,-15.0 265.1,-13.9 265.3,-12.8 265.6,-11.7 266.0,-10.7 266.5,-9.7 267.2,-8.8 267.9,-7.9 268.8,-7.2 269.7,-6.5 270.7,-6.0 271.7,-5.6 272.8,-5.3 273.9,-5.1 275.0,-5.0 283.0,-5.0"/><polygon points="300.0,-30.0 300.1,-31.7 300.4,-33.3 300.8,-35.0 301.5,-36.5 302.3,-38.0 303.3,-39.4 304.4,-40.6 305.6,-41.7 307.0,-42.7 308.5,-43.5 310.0,-44.2 311.7,-44.6 313.3,-44.9 315.0,-45.0 323.0,-45.0 340.0,-28.0 340.0,-20.0 339.9,-18.3 339.6,-16.7 339.2,-15.0 338.5,-13.5 337.7,-12.0 336.7,-10.6 335.6,-9.4 334.4,-8.3 333.0,-7.3 331.5,-6.5 330.0,-5.8 328.3,-5.4 326.7,-5.1 325.0,-5.0 315.0,-5.0 313.3,-5.1 311.7,-5.4 310.0,-5.8 308.5,-6.5 307.0,-7.3 305.6,-8.3 304.4,-9.4 303.3,-10.6 302.3,-12.0 301.5,-13.5 300.8,-15.0 300.4,-16.7 300.1,-18.3 300.0,-20.0"/><polyline points="360.0,-45.0 383.0,-45.0 400.0,-28.0 400.0,0.0"/><polyline points="400.0,-25.0 370.0,-25.0 368.9,-24.9 367.8,-24.7 366.7,-24.4 365.7,-24.0 364.7,-23.5 363.8,-22.8 362.9,-22.1 362.2,-21.2 361.5,-20.3 361.0,-19.3 360.6,-18.3 360.3,-17.2 360.1,-16.1 360.0,-15.0 360.0,-15.0 360.1,-13.9 360.3,-12.8 360.6,-11.7 361.0,-10.7 361.5,-9.7 362.2,-8.8 362.9,-7.9 363.8,-7.2 364.7,-6.5 365.7,-6.0 366.7,-5.6 367.8,-5.3 368.9,-5.1 370.0,-5.0 400.0,-5.0"/><polyline points="460.0,-65.0 460.0,0.0"/><polyline points="460.0,-45.0 435.0,-45.0 433.3,-44.9 431.7,-44.6 430.0,-44.2 428.5,-43.5 427.0,-42.7 425.6,-41.7 424.4,-40.6 423.3,-39.4 422.3,-38.0 421.5,-36.5 420.8,-35.0 420.4,-33.3 420.1,-31.7 420.0,-30.0 420.0,-20.0 420.1,-18.3 420.4,-16.7 420.8,-15.0 421.5,-13.5 422.3,-12.0 423.3,-10.6 424.4,-9.4 425.6,-8.3 427.0,-7.3 428.5,-6.5 430.0,-5.8 431.7,-5.4 433.3,-5.1 435.0,-5.0 460.0,-5.0"/></g></svg></h2>
     <div class="dl">
       <div class="card">
-        <div class="ver"><svg class="eph h" viewBox="-5.0 -70.0 220.0 90.0" role="img" aria-label="0.7.2" style="aspect-ratio:2.4444"><g fill="none" stroke="currentColor" stroke-width="10.0" stroke-linejoin="miter" stroke-miterlimit="8" stroke-linecap="butt"><polygon points="5.0,-50.0 5.1,-51.7 5.4,-53.3 5.8,-55.0 6.5,-56.5 7.3,-58.0 8.3,-59.4 9.4,-60.6 10.6,-61.7 12.0,-62.7 13.5,-63.5 15.0,-64.2 16.7,-64.6 18.3,-64.9 20.0,-65.0 28.0,-65.0 45.0,-48.0 45.0,-20.0 44.9,-18.3 44.6,-16.7 44.2,-15.0 43.5,-13.5 42.7,-12.0 41.7,-10.6 40.6,-9.4 39.4,-8.3 38.0,-7.3 36.5,-6.5 35.0,-5.8 33.3,-5.4 31.7,-5.1 30.0,-5.0 20.0,-5.0 18.3,-5.1 16.7,-5.4 15.0,-5.8 13.5,-6.5 12.0,-7.3 10.6,-8.3 9.4,-9.4 8.3,-10.6 7.3,-12.0 6.5,-13.5 5.8,-15.0 5.4,-16.7 5.1,-18.3 5.0,-20.0"/><polyline points="65.0,-10.0 65.0,0.0"/><polyline points="85.0,-65.0 108.0,-65.0 125.0,-48.0 125.0,0.0"/><polyline points="145.0,-10.0 145.0,0.0"/><polyline points="165.0,-65.0 190.0,-65.0 205.0,-50.0 205.0,-45.0 204.9,-43.9 204.7,-42.8 204.4,-41.7 204.0,-40.7 203.5,-39.7 202.8,-38.8 202.1,-37.9 201.2,-37.2 200.3,-36.5 199.3,-36.0 198.3,-35.6 197.2,-35.3 196.1,-35.1 195.0,-35.0 175.0,-35.0 173.9,-34.9 172.8,-34.7 171.7,-34.4 170.7,-34.0 169.7,-33.5 168.8,-32.8 167.9,-32.1 167.2,-31.2 166.5,-30.3 166.0,-29.3 165.6,-28.3 165.3,-27.2 165.1,-26.1 165.0,-25.0 165.0,-5.0 205.0,-5.0"/></g></svg><span class="lab">beta</span></div>
-        <p class="small">EphemeraEngine-0.7.2-beta.zip &#183; 2.2 MB &#183; for the Polyend Tracker Mini</p>
+        <div class="ver"><svg class="eph h" viewBox="-5.0 -70.0 220.0 90.0" role="img" aria-label="0.7.3" style="aspect-ratio:2.4444"><g fill="none" stroke="currentColor" stroke-width="10.0" stroke-linejoin="miter" stroke-miterlimit="8" stroke-linecap="butt"><polygon points="5.0,-50.0 5.1,-51.7 5.4,-53.3 5.8,-55.0 6.5,-56.5 7.3,-58.0 8.3,-59.4 9.4,-60.6 10.6,-61.7 12.0,-62.7 13.5,-63.5 15.0,-64.2 16.7,-64.6 18.3,-64.9 20.0,-65.0 28.0,-65.0 45.0,-48.0 45.0,-20.0 44.9,-18.3 44.6,-16.7 44.2,-15.0 43.5,-13.5 42.7,-12.0 41.7,-10.6 40.6,-9.4 39.4,-8.3 38.0,-7.3 36.5,-6.5 35.0,-5.8 33.3,-5.4 31.7,-5.1 30.0,-5.0 20.0,-5.0 18.3,-5.1 16.7,-5.4 15.0,-5.8 13.5,-6.5 12.0,-7.3 10.6,-8.3 9.4,-9.4 8.3,-10.6 7.3,-12.0 6.5,-13.5 5.8,-15.0 5.4,-16.7 5.1,-18.3 5.0,-20.0"/><polyline points="65.0,-10.0 65.0,0.0"/><polyline points="85.0,-65.0 108.0,-65.0 125.0,-48.0 125.0,0.0"/><polyline points="145.0,-10.0 145.0,0.0"/><polyline points="165.0,-65.0 188.0,-65.0 205.0,-48.0 205.0,-20.0 204.9,-18.3 204.6,-16.7 204.2,-15.0 203.5,-13.5 202.7,-12.0 201.7,-10.6 200.6,-9.4 199.4,-8.3 198.0,-7.3 196.5,-6.5 195.0,-5.8 193.3,-5.4 191.7,-5.1 190.0,-5.0 165.0,-5.0"/><polyline points="175.0,-35.0 205.0,-35.0"/></g></svg><span class="lab">beta</span></div>
+        <p class="small">EphemeraEngine-0.7.3-beta.zip &#183; 2.2 MB &#183; for the Polyend Tracker Mini</p>
         <div class="buttons">
-          <a class="btn blue" href="https://github.com/iamsolmare/ephemera-engine-tracker/releases/download/v0.7.2-beta/EphemeraEngine-0.7.2-beta.zip"><span>Download the zip</span></a>
-          <a class="btn" href="manual/EphemeraEngine-0.7.2-beta-Quickstart.pdf"><span>Quickstart (PDF)</span></a>
+          <a class="btn blue" href="https://github.com/iamsolmare/ephemera-engine-tracker/releases/download/v0.7.3-beta/EphemeraEngine-0.7.3-beta.zip"><span>Download the zip</span></a>
+          <a class="btn" href="manual/EphemeraEngine-0.7.3-beta-Quickstart.pdf"><span>Quickstart (PDF)</span></a>
         </div>
         <p class="small lab" style="margin:16px 0 2px">SHA-256 of the zip</p>
-        <p class="sha">77b0f7ba21386a23c8ebdca92c6aaa9352687666ee909eb78ddec5f533930de9</p>
+        <p class="sha">92e665da81d97f5bc9e619a3b014e20ce4ad8afa92c7f386afa1186c0bb3485c</p>
       </div>
       <div>
         <table>
@@ -406,7 +463,7 @@ footer { padding-block: 26px 44px; font-size: 14px; }
       <div class="step-head"><span class="part">setup</span><h3>load some drums</h3></div>
       <p><span class="key">Sound</span> &#8250; <span class="key">Load sample</span>. find a kick and press <span class="key">Load +</span>: it goes into slot 01 and the next one goes into 02. do the same for a hat and a snare.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-load.png" alt="Load sample on a kick, going into the empty slot 01" loading="lazy">
+    <img class="shot step-shot" src="img/guide-load.png" alt="Load sample on a kick, going into an empty sound" loading="lazy">
   </li>
   <li id="step-04">
     <div class="step-text">
@@ -455,7 +512,7 @@ footer { padding-block: 26px 44px; font-size: 14px; }
       <div class="step-head"><span class="part">part C</span><h3>something new to end on</h3></div>
       <p>hold <span class="key">Pattern</span> and press <span class="key">▼</span> to go back to 01, then <span class="key">Tools</span> &#8250; <span class="key">Copy to new pattern</span> again: that's 03. on track 1, <span class="key">Tools</span> &#8250; <span class="key">Cut</span> takes the kick out for a breakdown. then track 7, <span class="key">Music</span> &#8250; <span class="key">Arp</span>: an arp that follows the chords.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-arp.png" alt="The Arp lab on track 7 of pattern 03, following track 4's chords" loading="lazy">
+    <img class="shot step-shot" src="img/guide-arp.png" alt="The Arp lab on track 7, following track 4's chords" loading="lazy">
   </li>
   <li id="step-11">
     <div class="step-text">
@@ -479,7 +536,7 @@ footer { padding-block: 26px 44px; font-size: 14px; }
 
 <footer>
   <div class="wrap">
-    <p>Ephemera Engine 0.7.2 beta, authored by Solmare. Built on the Polyend Tracker Community Edition and free under its licence; it must not be sold. MCRO uses Mutable Instruments' Plaits code (MIT). The EE fonts are made from fonts under the SIL Open Font Licence.</p>
+    <p>Ephemera Engine 0.7.3 beta, authored by Solmare. Built on the Polyend Tracker Community Edition and free under its licence; it must not be sold. MCRO uses Mutable Instruments' Plaits code (MIT). The EE fonts are made from fonts under the SIL Open Font Licence.</p>
     <p>Polyend and Tracker are Polyend's trademarks. This project isn't made by, affiliated with or supported by Polyend. Use it at your own risk; back up your card.</p>
   </div>
 </footer>
