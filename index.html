@@ -69,7 +69,7 @@ a { color: var(--text); }
 .side .author { margin-bottom: 6px; }
 .block { display: flex; gap: 4px; }
 .block .blue { background: var(--blue); width: 160px; height: 112px; position: relative; overflow: hidden; flex: none; }
-.block .blue .mark { position: absolute; left: 0; top: 26px; width: 160px; height: 60px; background: url(img/mark.png) 0 0 / 160px auto no-repeat;
+.block .blue .mark { position: absolute; left: 0; top: 26px; width: 160px; height: 60px; background: url(img/mark.png?v=0.7.3-beta) 0 0 / 160px auto no-repeat;
   animation: mark 2.6s steps(77) both; background-position-y: calc(-60px * 77); }
 @keyframes mark { from { background-position-y: 0; } to { background-position-y: calc(-60px * 77); } }
 .block .grey { background: var(--grey); width: 28px; height: 112px; flex: none; }
@@ -249,7 +249,7 @@ footer { padding-block: 26px 44px; font-size: 14px; }
     <h2 class="head"><div class="tabs"><i></i><i></i></div><svg class="eph h" viewBox="-5.0 -70.0 450.0 90.0" role="img" aria-label="features" style="aspect-ratio:5.0000"><g fill="none" stroke="currentColor" stroke-width="10.0" stroke-linejoin="miter" stroke-miterlimit="8" stroke-linecap="butt"><polyline points="15.0,0.0 15.0,-50.0 15.1,-51.7 15.4,-53.3 15.8,-55.0 16.5,-56.5 17.3,-58.0 18.3,-59.4 19.4,-60.6 20.6,-61.7 22.0,-62.7 23.5,-63.5 25.0,-64.2 26.7,-64.6 28.3,-64.9 30.0,-65.0 38.0,-65.0"/><polyline points="0.0,-45.0 36.0,-45.0"/><polyline points="55.0,-23.0 95.0,-23.0 95.0,-28.0 78.0,-45.0 70.0,-45.0 68.3,-44.9 66.7,-44.6 65.0,-44.2 63.5,-43.5 62.0,-42.7 60.6,-41.7 59.4,-40.6 58.3,-39.4 57.3,-38.0 56.5,-36.5 55.8,-35.0 55.4,-33.3 55.1,-31.7 55.0,-30.0 55.0,-20.0 55.1,-18.3 55.4,-16.7 55.8,-15.0 56.5,-13.5 57.3,-12.0 58.3,-10.6 59.4,-9.4 60.6,-8.3 62.0,-7.3 63.5,-6.5 65.0,-5.8 66.7,-5.4 68.3,-5.1 70.0,-5.0 95.0,-5.0"/><polyline points="115.0,-45.0 138.0,-45.0 155.0,-28.0 155.0,0.0"/><polyline points="155.0,-25.0 125.0,-25.0 123.9,-24.9 122.8,-24.7 121.7,-24.4 120.7,-24.0 119.7,-23.5 118.8,-22.8 117.9,-22.1 117.2,-21.2 116.5,-20.3 116.0,-19.3 115.6,-18.3 115.3,-17.2 115.1,-16.1 115.0,-15.0 115.0,-15.0 115.1,-13.9 115.3,-12.8 115.6,-11.7 116.0,-10.7 116.5,-9.7 117.2,-8.8 117.9,-7.9 118.8,-7.2 119.7,-6.5 120.7,-6.0 121.7,-5.6 122.8,-5.3 123.9,-5.1 125.0,-5.0 155.0,-5.0"/><polyline points="185.0,-62.0 185.0,-15.0 185.1,-13.9 185.3,-12.8 185.6,-11.7 186.0,-10.7 186.5,-9.7 187.2,-8.8 187.9,-7.9 188.8,-7.2 189.7,-6.5 190.7,-6.0 191.7,-5.6 192.8,-5.3 193.9,-5.1 195.0,-5.0 206.0,-5.0"/><polyline points="170.0,-45.0 206.0,-45.0"/><polyline points="225.0,-45.0 225.0,-20.0 225.1,-18.3 225.4,-16.7 225.8,-15.0 226.5,-13.5 227.3,-12.0 228.3,-10.6 229.4,-9.4 230.6,-8.3 232.0,-7.3 233.5,-6.5 235.0,-5.8 236.7,-5.4 238.3,-5.1 240.0,-5.0 265.0,-5.0"/><polyline points="265.0,-45.0 265.0,0.0"/><polyline points="285.0,0.0 285.0,-45.0 317.0,-45.0"/><polyline points="335.0,-23.0 375.0,-23.0 375.0,-28.0 358.0,-45.0 350.0,-45.0 348.3,-44.9 346.7,-44.6 345.0,-44.2 343.5,-43.5 342.0,-42.7 340.6,-41.7 339.4,-40.6 338.3,-39.4 337.3,-38.0 336.5,-36.5 335.8,-35.0 335.4,-33.3 335.1,-31.7 335.0,-30.0 335.0,-20.0 335.1,-18.3 335.4,-16.7 335.8,-15.0 336.5,-13.5 337.3,-12.0 338.3,-10.6 339.4,-9.4 340.6,-8.3 342.0,-7.3 343.5,-6.5 345.0,-5.8 346.7,-5.4 348.3,-5.1 350.0,-5.0 375.0,-5.0"/><polyline points="435.0,-45.0 405.0,-45.0 403.9,-44.9 402.8,-44.7 401.7,-44.4 400.7,-44.0 399.7,-43.5 398.8,-42.8 397.9,-42.1 397.2,-41.2 396.5,-40.3 396.0,-39.3 395.6,-38.3 395.3,-37.2 395.1,-36.1 395.0,-35.0 395.0,-35.0 395.1,-33.9 395.3,-32.8 395.6,-31.7 396.0,-30.7 396.5,-29.7 397.2,-28.8 397.9,-27.9 398.8,-27.2 399.7,-26.5 400.7,-26.0 401.7,-25.6 402.8,-25.3 403.9,-25.1 405.0,-25.0 425.0,-25.0 426.1,-24.9 427.2,-24.7 428.3,-24.4 429.3,-24.0 430.3,-23.5 431.2,-22.8 432.1,-22.1 432.8,-21.2 433.5,-20.3 434.0,-19.3 434.4,-18.3 434.7,-17.2 434.9,-16.1 435.0,-15.0 435.0,-15.0 434.9,-13.9 434.7,-12.8 434.4,-11.7 434.0,-10.7 433.5,-9.7 432.8,-8.8 432.1,-7.9 431.2,-7.2 430.3,-6.5 429.3,-6.0 428.3,-5.6 427.2,-5.3 426.1,-5.1 425.0,-5.0 395.0,-5.0"/></g></svg></h2>
     <div class="features">
       <div>
-        <img class="shot" src="img/pattern-edit.png" alt="The Pattern page in Edit, with the red chip and red lines">
+        <img class="shot" src="img/pattern-edit.png?v=0.7.3-beta" alt="The Pattern page in Edit, with the red chip and red lines">
         <h3 class="lab">every screen works the same</h3>
         <p>i wanted this to be easy to use, not just for people who already know trackers. so every screen works the same way. the 8 keys under the screen say what they do, the row above them tells you what the other buttons do right there, and if you hold Menu you get a map of every screen. let go on one and you're there.</p>
         <p>when you're editing, the chip up top and two lines go red, in every theme, so you KNOW you're about to write something.</p>
@@ -257,7 +257,7 @@ footer { padding-block: 26px 44px; font-size: 14px; }
         <p>four themes, two fonts, and the boot screen up top.</p>
       </div>
       <div>
-        <img class="shot" src="img/lab-chord.png" alt="The Chord lab: four chords drawn as notes under a keyboard">
+        <img class="shot" src="img/lab-chord.png?v=0.7.3-beta" alt="The Chord lab: four chords drawn as notes under a keyboard">
         <h3 class="lab">chord lab</h3>
         <p>pick chords by how they feel (home, bright, dark, tense) and watch them come down the screen as notes. make one longer, split it, delete it, stack it higher or lower.</p>
         <p>it keeps each chord close to the one before, so pads glide instead of jumping all over the place.</p>
@@ -266,21 +266,21 @@ footer { padding-block: 26px 44px; font-size: 14px; }
         <p>every lab remembers its settings. after you keep what it wrote, open it again on that track and pattern and it starts where you left off. if you've changed those notes by hand since, it asks before it rewrites them.</p>
       </div>
       <div>
-        <img class="shot" src="img/lab-bassline.png" alt="The Bassline lab following Dm F Gm Am">
+        <img class="shot" src="img/lab-bassline.png?v=0.7.3-beta" alt="The Bassline lab following track 4's chords: G#m E/B B F#m">
         <h3 class="lab">bassline</h3>
         <p>writes a bassline under your chords. the root on each chord's first step, then the root again, its fifth, or notes walking to the next chord.</p>
         <p>no chords yet? it follows a progression in your key anyway, so it's not just sitting on one note the whole time. there's 4 to pick from.</p>
         <p>every bassline gets a number, so you can go back to the one you liked.</p>
       </div>
       <div>
-        <img class="shot" src="img/lab-melody.png" alt="The Melody lab: an idea, then the idea coming back changed">
+        <img class="shot" src="img/lab-melody.png?v=0.7.3-beta" alt="The Melody lab: an idea, then the idea coming back changed">
         <h3 class="lab">melody lab</h3>
         <p>writes a melody in your key. you pick how busy it is, how much lands between the beats, how far it moves, and whether the idea comes back changed.</p>
         <p>hit New for another one. like the rhythm but not the notes? keep one and re-roll the other. it keeps the last 32 so you can go back.</p>
         <p>up and down swap the sound while it plays, so you can try it on different presets without leaving.</p>
       </div>
       <div>
-        <img class="shot" src="img/lab-arp.png" alt="The Arp lab following track 4's chords: 8 steps pushed up, down and one muted, and the 32 notes they write">
+        <img class="shot" src="img/lab-arp.png?v=0.7.3-beta" alt="The Arp lab following track 4's chords: 8 steps pushed up, down and one muted, and the 32 notes they write">
         <h3 class="lab">arp lab</h3>
         <p>turns a chord in your key into an arp. pick the mode, the speed, how many octaves, and up to 16 steps you can push up, down or mute.</p>
         <p>the top is the arp's steps. the bottom is every note it writes across the pattern, with a bracket each time around, so you can see where it repeats. pick how many notes it writes, up to the whole pattern, and hold Shift to start it a few notes in.</p>
@@ -288,19 +288,19 @@ footer { padding-block: 26px 44px; font-size: 14px; }
         <p>every change is written right away, so you hear it the next time the pattern comes around, and a line follows the note that's playing.</p>
       </div>
       <div>
-        <img class="shot" src="img/synth-drive.png" alt="THUD's Growl page with the CURSE preset: the note as a wireframe road">
+        <img class="shot" src="img/synth-drive.png?v=0.7.3-beta" alt="THUD's Growl page with the CURSE preset: the note as a wireframe road">
         <h3 class="lab">THUD</h3>
         <p>THUD is a synth i made for the Mini. it's a heavy, distorted bass pluck, that mid-tempo kind you usually only get out of a plugin. a hard thunk up front, growl underneath, and a clean sub so it actually hits.</p>
         <p>its pages draw every note as a road you drive down: the hit is the speedbump right in front, the tail runs out to the horizon, and every knob reshapes it. 33 presets.</p>
       </div>
       <div>
-        <img class="shot" src="img/synth-sound.png" alt="A synth's Sound page: its engine, voices, level and pan">
+        <img class="shot" src="img/synth-sound.png?v=0.7.3-beta" alt="A synth's Sound page: its engine, voices, level and pan">
         <h3 class="lab">MCRO and the synth pages</h3>
         <p>MCRO is Mutable Instruments' Plaits running on the Mini. all 16 models, with 32 presets from basses and pads to drums. pick it (or THUD) with Engine on a synth's Sound page.</p>
         <p>every synth page shows what you're changing: envelopes, filters, a live scope.</p>
       </div>
       <div>
-        <img class="shot" src="img/song-edit.png" alt="The Song page in Edit, each track's part as a lettered block">
+        <img class="shot" src="img/song-edit.png?v=0.7.3-beta" alt="The Song page in Edit, each track's part as a lettered block">
         <h3 class="lab">song</h3>
         <p>every track's part gets a letter from its notes: A, B, and B&#8242; when only a few steps changed. so you can actually see what repeats.</p>
         <p>Make unique gives a slot its own copy of the pattern, so you can change the drums in one spot without messing up the rest.</p>
@@ -449,84 +449,84 @@ footer { padding-block: 26px 44px; font-size: 14px; }
       <div class="step-head"><span class="part">setup</span><h3>start fresh</h3></div>
       <p>hold <span class="key">Menu</span>, let go on File, then <span class="key">New project</span>.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-menu.png" alt="The Menu map, File highlighted" loading="lazy">
+    <img class="shot step-shot" src="img/guide-menu.png?v=0.7.3-beta" alt="The Menu map, File highlighted" loading="lazy">
   </li>
   <li id="step-02">
     <div class="step-text">
       <div class="step-head"><span class="part">setup</span><h3>pick a key and a tempo</h3></div>
       <p><span class="key">Music</span> &#8250; <span class="key">Key, tempo</span>. the scales are described by mood, so pick the one that feels right, then <span class="key">●</span>. it asks if your notes should move too; with none yet, <span class="key">Only the key</span>. every lab writes in this key.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-key.png" alt="The Key page set to D minor: the root, the scales described by mood, and the tempo" loading="lazy">
+    <img class="shot step-shot" src="img/guide-key.png?v=0.7.3-beta" alt="The Key page set to D minor: the root, the scales described by mood, and the tempo" loading="lazy">
   </li>
   <li id="step-03">
     <div class="step-text">
       <div class="step-head"><span class="part">setup</span><h3>load some drums</h3></div>
       <p><span class="key">Sound</span> &#8250; <span class="key">Load sample</span>. find a kick and press <span class="key">Load +</span>: it goes into slot 01 and the next one goes into 02. do the same for a hat and a snare.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-load.png" alt="Load sample on a kick, going into an empty sound" loading="lazy">
+    <img class="shot step-shot" src="img/guide-load.png?v=0.7.3-beta" alt="Load sample on a kick, going into an empty sound" loading="lazy">
   </li>
   <li id="step-04">
     <div class="step-text">
       <div class="step-head"><span class="part">part A</span><h3>drums with Fill</h3></div>
       <p>press <span class="key">Rec</span> to edit. on track 1, <span class="key">Tools</span> &#8250; <span class="key">Fill</span>, then <span class="key">Sound</span> and + - to the kick: a hit every 4 steps. <span class="key">●</span> keeps it. track 2, same thing with the snare, <span class="key">Every</span> 8 steps and <span class="key">Start</span> on step 04. track 3, the hat, <span class="key">Every</span> 2 steps.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-fill.png" alt="Fill on track 1: the kick every 4 steps" loading="lazy">
+    <img class="shot step-shot" src="img/guide-fill.png?v=0.7.3-beta" alt="Fill on track 1: the kick every 4 steps" loading="lazy">
   </li>
   <li id="step-05">
     <div class="step-text">
       <div class="step-head"><span class="part">part A</span><h3>chords</h3></div>
       <p><span class="key">◀▶</span> to track 4, then <span class="key">Music</span> &#8250; <span class="key">Chord</span> and pick a synth (ACD's a good one). the lab gives it the voices the chords need. pick chords by how they feel, or hold <span class="key">Shift</span> for a style. <span class="key">●</span> keeps them.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-chord.png" alt="The Chord lab on track 4 with ACD" loading="lazy">
+    <img class="shot step-shot" src="img/guide-chord.png?v=0.7.3-beta" alt="The Chord lab on track 4 with ACD" loading="lazy">
   </li>
   <li id="step-06">
     <div class="step-text">
       <div class="step-head"><span class="part">part A</span><h3>bassline</h3></div>
       <p>track 5, <span class="key">Music</span> &#8250; <span class="key">Bassline</span>, and pick a different synth. it follows the chords on track 4. <span class="key">New</span> until you like one; <span class="key">▲▼</span> tries that synth's presets while it plays. <span class="key">●</span> keeps it.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-bassline.png" alt="The Bassline lab on track 5, following track 4's chords" loading="lazy">
+    <img class="shot step-shot" src="img/guide-bassline.png?v=0.7.3-beta" alt="The Bassline lab on track 5, following track 4's chords" loading="lazy">
   </li>
   <li id="step-07">
     <div class="step-text">
       <div class="step-head"><span class="part">part A</span><h3>melody</h3></div>
       <p>track 6, <span class="key">Music</span> &#8250; <span class="key">Melody</span> and pick the third synth. <span class="key">New</span> makes another, <span class="key">Notes</span> keeps the rhythm and changes the notes, <span class="key">Rhythm</span> does the opposite. <span class="key">◀▶</span> goes back to an earlier one, <span class="key">▲▼</span> tries other presets. <span class="key">●</span> keeps it.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-melody.png" alt="The Melody lab on track 6" loading="lazy">
+    <img class="shot step-shot" src="img/guide-melody.png?v=0.7.3-beta" alt="The Melody lab on track 6" loading="lazy">
   </li>
   <li id="step-08">
     <div class="step-text">
       <div class="step-head"><span class="part">part A</span><h3>pick the sounds</h3></div>
       <p><span class="key">Sound</span> &#8250; <span class="key">Synths and MIDI</span>, move to a synth, then <span class="key">Edit the sound</span> &#8250; <span class="key">Presets</span>. <span class="key">▲▼</span> through them, hold <span class="key">Play</span> to hear one at the last note you wrote, and <span class="key">Load</span> keeps it. do it for each synth. for a heavy bass, pick THUD's presets: they're a folder up, and loading one switches the engine.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-presets.png" alt="The preset browser for Synth 2: hold Play to hear one, Load to use it" loading="lazy">
+    <img class="shot step-shot" src="img/guide-presets.png?v=0.7.3-beta" alt="The preset browser for Synth 2: hold Play to hear one, Load to use it" loading="lazy">
   </li>
   <li id="step-09">
     <div class="step-text">
       <div class="step-head"><span class="part">part B</span><h3>copy it, then change it</h3></div>
       <p><span class="key">Tools</span> &#8250; <span class="key">Copy to new pattern</span>: pattern 02 opens with everything from A. on track 4, <span class="key">Music</span> &#8250; <span class="key">Chord</span> again, hold <span class="key">Shift</span>, <span class="key">Style</span>, and pick another one. then <span class="key">Music</span> &#8250; <span class="key">Bassline</span> on track 5 so it follows the new chords. on track 6, <span class="key">Tools</span> &#8250; <span class="key">Re-roll</span>: same rhythm, new notes.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-tools.png" alt="The Tools keys over pattern A, Copy to new pattern on the right" loading="lazy">
+    <img class="shot step-shot" src="img/guide-tools.png?v=0.7.3-beta" alt="The Tools keys over pattern A, Copy to new pattern on the right" loading="lazy">
   </li>
   <li id="step-10">
     <div class="step-text">
       <div class="step-head"><span class="part">part C</span><h3>something new to end on</h3></div>
       <p>hold <span class="key">Pattern</span> and press <span class="key">▼</span> to go back to 01, then <span class="key">Tools</span> &#8250; <span class="key">Copy to new pattern</span> again: that's 03. on track 1, <span class="key">Tools</span> &#8250; <span class="key">Cut</span> takes the kick out for a breakdown. then track 7, <span class="key">Music</span> &#8250; <span class="key">Arp</span>: an arp that follows the chords.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-arp.png" alt="The Arp lab on track 7, following track 4's chords" loading="lazy">
+    <img class="shot step-shot" src="img/guide-arp.png?v=0.7.3-beta" alt="The Arp lab on track 7, following track 4's chords" loading="lazy">
   </li>
   <li id="step-11">
     <div class="step-text">
       <div class="step-head"><span class="part">arrange</span><h3>put it in order</h3></div>
       <p>hold <span class="key">Menu</span>, let go on Song, press <span class="key">Rec</span>. slot 001 already plays pattern 01. <span class="key">Add slot</span> three times, and on each new slot hold <span class="key">Pattern</span> and press <span class="key">▲▼</span> to set 02, then 01, then 03. that's A B A C, and every track's part gets a letter so you can see what repeats.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-song.png" alt="The Song page: slots 01, 02, 01, 03" loading="lazy">
+    <img class="shot step-shot" src="img/guide-song.png?v=0.7.3-beta" alt="The Song page: slots 01, 02, 01, 03" loading="lazy">
   </li>
   <li id="step-12">
     <div class="step-text">
       <div class="step-head"><span class="part">finish</span><h3>play it, save it</h3></div>
       <p><span class="key">Rec</span> again to stop editing, cursor on slot 001, then <span class="key">Play</span>. <span class="key">●</span> loops just the slot you're on. when you're happy: hold <span class="key">Menu</span>, File, <span class="key">Save</span>.</p>
     </div>
-    <img class="shot step-shot" src="img/guide-play.png" alt="The Song page ready to play from slot 001" loading="lazy">
+    <img class="shot step-shot" src="img/guide-play.png?v=0.7.3-beta" alt="The Song page ready to play from slot 001" loading="lazy">
   </li>
 </ol>
   </div>
